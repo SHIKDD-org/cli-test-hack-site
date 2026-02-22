@@ -1,0 +1,15 @@
+{
+  "slug": "cli-test-hack",
+  "title": "CLI Test Hackathon 2026",
+  "description": "A test hackathon created via CLI",
+  "accentColor": "#FF6B35",
+  "registrationStart": "2026-02-22T06:15:06.525Z",
+  "hackingStart": "2026-02-22T06:15:06.525Z",
+  "submissionDeadline": "2026-02-22T06:15:06.525Z",
+  "maxTeamSize": 3,
+  "prizePool": "$5,000",
+  "apiOrigin": "https://api.devsage.org",
+  "logoUrl": null,
+  "bannerUrl": null,
+  "rules": null
+}
