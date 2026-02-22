@@ -18,23 +18,19 @@ function hackathonSlug(): string {
   return (import.meta.env.VITE_HACKATHON_SLUG as string) || 'my-hackathon';
 }
 
-function getStoredToken(): string | null {
-  try { return localStorage.getItem('devsage_access_token'); } catch { return null; }
-}
 
 async function apiFetch<T = unknown>(
   path: string,
   init?: RequestInit
 ): Promise<{ ok: boolean; data?: T; error?: { code: string; message: string }; meta?: Record<string, unknown> }> {
-  const token = getStoredToken();
   const headers: Record<string, string> = {
     'Content-Type': 'application/json',
-    ...(token ? { Authorization: `Bearer ${token}` } : {}),
     ...(init?.headers as Record<string, string> || {}),
   };
   const res = await fetch(`${apiOrigin()}${path}`, {
     ...init,
     headers,
+    credentials: 'include',
   });
   return res.json();
 }
